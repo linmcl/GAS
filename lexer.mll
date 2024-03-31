@@ -2,5 +2,32 @@
 open Parser
 }
 
+let layout = [ ' ' '\t' '\n' ]
+let nombre = [ '0'-'9' ]+
+let string = "\"" [ ',' '\'' '_' ';' ':' '(' ')' '.' 'a'-'z' 'A'-'Z']+"\""
+let var = ['A'-'Z']
 rule main = parse
+|layout {main lexbuf}
+| var as v  {VAR(v) }
+| ')'		    {RPAREN}
+| '('	    	{LPAREN}
+| "="           {EQUAL}
+| '>'           {GT}
+| '<'           {LT}
+| ">="          {GTEQUAL}
+| "<="          {LTEQUAL}
+| "*"           {TIME}
+| "/"          {SLASH}
+| ","           {COMMA}
+| "IMPRIME"     {IMPRIME}
+| "SI"          {SI}
+| "ALORS"       {ALORS}
+| "VAVERS"      {VAVERS}
+| "ENTREE"      {ENTREE}
+| "FIN"         {FIN}
+| "REM"         {REM}
+| eof           {EOF}
+| "\n"          {CR}
+| nombre as n   {NOMBRE(int_of_string n)}
+| string as s   {STRING (s)}
 |_  { failwith "unexpected character" }
