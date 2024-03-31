@@ -2,7 +2,7 @@
 open Parser
 }
 
-let layout = [ ' ' '\t' '\n' ]
+let layout = [ ' ' '\t']
 let nombre = [ '0'-'9' ]+
 let string = "\"" [ ',' '\'' '_' ';' ':' '(' ')' '.' 'a'-'z' 'A'-'Z']+"\""
 let var = ['A'-'Z']
@@ -16,6 +16,8 @@ rule main = parse
 | '<'           {LT}
 | ">="          {GTEQUAL}
 | "<="          {LTEQUAL}
+| "<>"          {NOT}
+| "><"          {NOT}
 | "*"           {TIME}
 | "/"          {SLASH}
 | ","           {COMMA}

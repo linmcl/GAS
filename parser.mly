@@ -1,7 +1,8 @@
 %{
+    open Ast
 %}
 
-%token LT EQUAL GT LTEQUAL GTEQUAL 
+%token LT EQUAL GT LTEQUAL GTEQUAL NOT
 %token IMPRIME SI ALORS VAVERS ENTREE FIN REM 
 %token PLUS MINUS TIME SLASH LPAREN RPAREN COMMA
 %token EOF CR
@@ -9,51 +10,54 @@
 %token <string> STRING
 %token <int> NOMBRE
 
-%start<_>input
+%start<Ast.programme>input
 
 %%
 
-input : ligne EOF {}
+input : x=list(ligne) EOF {Programme(x)}
 
-ligne : NOMBRE instr CR {}
+ligne : n=NOMBRE o=instr CR {Ligne(n,o)}
 
-instr : IMPRIME nonempty_list(expr_list) {}
-|SI expression relop expression ALORS instr {}
-|VAVERS expression {}
-|ENTREE separated_nonempty_list(COMMA,VAR) {}
-|VAR EQUAL expression {}
-|FIN {}
-|REM STRING {}
+instr : IMPRIME l=expr_list {Imprime(l)}
+|SI e1=expression r=relop e2=expression ALORS i=instr {Si(e1,r,e2,i)}
+|VAVERS e=expression {Vavers(e)}
+|ENTREE l=separated_nonempty_list(COMMA,VAR) {Entree(l)}
+|v=VAR EQUAL e=expression {Affectation(v,e)}
+|FIN {Fin}
+|REM s=STRING {Rem(s)}
 
+expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
 
-expr_list : 
-STRING {} 
-| expression {}
+expr_i : 
+x=STRING {St(x)} 
+| x=expression {Exp(x)}
 
-expr :
-PLUS term {}
-| MINUS term {}
-| term {}
+expression : 
+|MINUS t=term l=list(term_i) {Expression((Moins,t)::l  )}
+|option(PLUS) t=term l=list(term_i) {Expression( (Plus,t)::l )}
 
-expression : separated_nonempty_list(COMMA,expr) {}
+term_i :
+|PLUS t=term {(Plus,t)}
+|MINUS t=term {(Moins,t)}
 
 term : 
-separated_nonempty_list(sep_term,facteur)  {}
+f=facteur l=list(sep_term){Term((Plus,f)::l)}
 
 sep_term:
-TIME {}
-| SLASH {}
+TIME x=facteur {(Time,x)}
+|SLASH x=facteur{(Divide,x)}
 
 facteur :
-VAR {}
-| NOMBRE {}
-| LPAREN expression RPAREN {}
+x=VAR {Var(x) }
+| n=NOMBRE {Nombre(n)}
+| LPAREN e=expression RPAREN {Fexpression(e)}
 
 relop : 
-GT        {}
-| LT      {}
-| EQUAL   {}
-| GTEQUAL {}
-| LTEQUAL {}
+GT        {Gt}
+| LT      {Lt}
+| EQUAL   {Equal}
+| GTEQUAL {Gtequal}
+| LTEQUAL {Ltequal}
+| NOT     {Not}
 
 

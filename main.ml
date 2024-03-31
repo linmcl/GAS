@@ -23,6 +23,7 @@ let to_string t = match t with
   | GT -> "GT"
   | FIN -> "FIN"
   | EQUAL -> "EQUAL"
+  | NOT -> "NOT"
   | EOF -> "EOF"
   | ENTREE -> "ENTREE"
   | CR -> "CR"
@@ -35,5 +36,6 @@ if t != EOF then
   f (Lexer.main lexbuf)
 else
   print_newline()
-
 let _ = f (Lexer.main lexbuf)
+
+

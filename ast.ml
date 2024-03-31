@@ -1,26 +1,52 @@
-type instr =
-  | IMPRIME of string list
-  | SI of expression * relop * expression * instr
-  | VAVERS of expression
-  | ENTREE of char list
-  | AFFECTATION of char * expression
-  | FIN
-  | REM of string list
+type programme = Programme of (ligne)list 
 
-and ligne = LIGNE of int * instr 
+and ligne = Ligne of int * instr 
 
-and relop =
-  | LT
-  | EQUAL
-  | GT
-  | LTEQUAL
-  | GTEQUAL
+and instr =
+  | Imprime of (expr_i)list
+  | Si of expression * relop * expression * instr
+  | Vavers of expression
+  | Entree of var_list
+  | Affectation of char * expression
+  | Fin
+  | Rem of string 
+
+
+and expr_i = 
+  |St of string
+  |Exp of expression
+
+and var_list = char list
 
 and expression =
-  | PLUS of expression * expression
-  | MINUS of expression * expression
-  | VAR of char
-  | NOMBRE of int
+  |Expression of (operateur*term)list
+
+and term = 
+  |Term of (operateur*facteur)list 
+
+and facteur = 
+  |Var of char
+  |Nombre of int
+  |Fexpression of expression
+
+and relop =
+  | Lt
+  | Equal
+  | Gt
+  | Ltequal 
+  | Gtequal
+  | Not
+
+
+and operateur = 
+  |Plus
+  |Moins
+  |Time
+  |Divide
+  (*|None*)
+    
+
+
 
 
 
