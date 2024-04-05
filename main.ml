@@ -1,41 +1,19 @@
-open Parser
-let lexbuf = Lexing.from_channel stdin 
+(*A partir du terminal*)
 
-(*let rec eval = function*)
+let f = 
+  let lexbuf = Lexing.from_channel stdin in
+  let ast = Parser.input Lexer.main lexbuf in
+  Printf.printf "Parse:\n%s\n" (Ast.programme_to_string ast)
+in
+  f
 
-let to_string t = match t with 
-   VAVERS -> "VAVERS"
-  | VAR i  -> "VAR:"^(Char.escaped i )
-  | TIME -> "TIME"
-  | STRING  i -> "STRING:"^i
-  | SLASH -> "SLASH"
-  | SI -> "SI"
-  | RPAREN -> "RPAREN"
-  | REM -> "REM"
-  | PLUS -> "REM"
-  | NOMBRE  i -> "NOMBRE:"^string_of_int(i)
-  | MINUS -> "MINUS"
-  | LTEQUAL -> "LTEQUAL"
-  | LT -> "LT"
-  | LPAREN -> "LPAREN"
-  | IMPRIME -> "IMPRIME"
-  | GTEQUAL -> "GTEQUAL"
-  | GT -> "GT"
-  | FIN -> "FIN"
-  | EQUAL -> "EQUAL"
-  | NOT -> "NOT"
-  | EOF -> "EOF"
-  | ENTREE -> "ENTREE"
-  | CR -> "CR"
-  | COMMA -> "COMMA"
-  | ALORS -> "ALORS"
-
-let rec f t =
-print_string ((to_string t )^" ");
-if t != EOF then
-  f (Lexer.main lexbuf)
-else
-  print_newline()
-let _ = f (Lexer.main lexbuf)
-
-
+(*A partir d'un fichier *)
+(*
+let g = 
+  let ch = open_in (Sys.argv.(1)) in
+  let lexbuf = Lexing.from_channel ch in
+  let ast = Parser.input Lexer.main lexbuf in
+  Printf.printf "Parse:\n%s\n" (Ast.programme_to_string ast)
+in
+  g
+*)

@@ -16,7 +16,7 @@
 
 input : x=list(ligne) EOF {Programme(x)}
 
-ligne : n=NOMBRE o=instr CR {Ligne(n,o)}
+ligne : n=NOMBRE o=instr option(CR) {Ligne(n,o)}
 
 instr : IMPRIME l=expr_list {Imprime(l)}
 |SI e1=expression r=relop e2=expression ALORS i=instr {Si(e1,r,e2,i)}
@@ -33,15 +33,17 @@ x=STRING {St(x)}
 | x=expression {Exp(x)}
 
 expression : 
-|MINUS t=term l=list(term_i) {Expression((Moins,t)::l  )}
-|option(PLUS) t=term l=list(term_i) {Expression( (Plus,t)::l )}
+|MINUS t=term l=list(term_i) {Expression((Moins,t)::l)}
+|PLUS t=term l=list(term_i) {Expression( (Plus,t)::l)}
+|t=term l=list(term_i) {Expression( (None,t)::l)}
+
 
 term_i :
 |PLUS t=term {(Plus,t)}
 |MINUS t=term {(Moins,t)}
 
 term : 
-f=facteur l=list(sep_term){Term((Plus,f)::l)}
+f=facteur l=list(sep_term){Term((None,f)::l)}
 
 sep_term:
 TIME x=facteur {(Time,x)}
