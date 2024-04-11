@@ -3,7 +3,7 @@
 %}
 
 %token LT EQUAL GT LTEQUAL GTEQUAL NOT
-%token IMPRIME SI ALORS VAVERS ENTREE FIN REM 
+%token IMPRIME SI ALORS VAVERS ENTREE FIN REM NL
 %token PLUS MINUS TIME SLASH LPAREN RPAREN COMMA
 %token EOF CR
 %token <char> VAR
@@ -25,11 +25,12 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |v=VAR EQUAL e=expression {Affectation(v,e)}
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
+|NL {Nl}
 
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
 
 expr_i : 
-x=STRING {St(x)} 
+x=STRING {St(String.sub x 1 ((String.length x)-2))} 
 | x=expression {Exp(x)}
 
 expression : 
