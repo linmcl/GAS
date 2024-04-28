@@ -27,7 +27,7 @@ and instr =
   | Si of expression * relop * expression * instr
   | Vavers of expression
   | Entree of var_list
-  | Affectation of char * expression
+  | Affectation of (char * expression) list
   | Fin
   | Rem of string 
   | Nl
@@ -151,7 +151,7 @@ and execute_instr inst  =
     if eval_expression_relop (eval_expression e1) r (eval_expression e2) then execute_instr i else -1  
   |Vavers e -> eval_expression e 
   |Entree vlist -> get_entree vlist
-  |Affectation (c,exp) -> set_varTab c (eval_expression exp);-1
+  | Affectation l -> List.iter (fun (c, exp) -> set_varTab c (eval_expression exp)) l; -1
   |Fin -> -2
   |Rem _ -> -1
   |Nl -> Format.print_newline () ;-1

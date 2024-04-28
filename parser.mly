@@ -22,10 +22,14 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |SI e1=expression r=relop e2=expression ALORS i=instr {Si(e1,r,e2,i)}
 |VAVERS e=expression {Vavers(e)}
 |ENTREE l=separated_nonempty_list(COMMA,VAR) {Entree(l)}
-|v=VAR EQUAL e=expression {Affectation(v,e)}
+|ass=affectation_list {Affectation(ass)}
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
+
+affectation_list : l=separated_nonempty_list(COMMA, assignment) { l }
+
+assignment : v=VAR EQUAL e=expression { (v, e) }
 
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
 
@@ -34,9 +38,9 @@ x=STRING {St(String.sub x 1 ((String.length x)-2))}
 | x=expression {Exp(x)}
 
 expression : 
-|MINUS t=term l=list(term_i) {Expression((Moins,t)::l)}
-|PLUS t=term l=list(term_i) {Expression( (Plus,t)::l)}
-|t=term l=list(term_i) {Expression( (None,t)::l)}
+| MINUS t=term l=list(term_i) {Expression((Moins,t)::l)}
+| PLUS t=term l=list(term_i) {Expression((Plus,t)::l)}
+| t=term l=list(term_i) {Expression((None,t)::l)}
 
 
 term_i :

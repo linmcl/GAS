@@ -4,7 +4,7 @@ open Parser
 
 let layout = [ ' ' '\t' '\b' '\n' '\r']
 let nombre = [ '0'-'9' ]+
-let string = "\"" [ ',' ' ' '_' ';' ':' '(' ')' '.' 'a'-'z' 'A'-'Z' '\'']*"\""
+let string = "\"" [ ',' ' ' '_' ';' ':' '(' ')' '.' 'a'-'z' 'A'-'Z' '\'' '0'-'9' '=']*"\""
 let var = ['A'-'Z']
 rule main = parse
 | var as v  {VAR(v) }
@@ -32,6 +32,8 @@ rule main = parse
 | "NL"          {NL}
 | eof           {EOF}
 | "\n"          {CR}
+| "\r\n"        {CR}
+| "\r"          {CR}
 | nombre as n   {NOMBRE(int_of_string n)}
 | string as s   {STRING (s)}
 |layout+ {main lexbuf}
