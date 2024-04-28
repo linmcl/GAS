@@ -151,7 +151,18 @@ and execute_instr inst  =
     if eval_expression_relop (eval_expression e1) r (eval_expression e2) then execute_instr i else -1  
   |Vavers e -> eval_expression e 
   |Entree vlist -> get_entree vlist
-  | Affectation l -> List.iter (fun (c, exp) -> set_varTab c (eval_expression exp)) l; -1
+  |Affectation ass ->
+    (match ass with
+    | [] -> () 
+    | [(v, e)] -> set_varTab v (eval_expression e) 
+    | _ ->
+        let evaluated_expressions = List.map (fun (_, e) -> eval_expression e) ass in
+        let variables = List.map (fun (v, _) -> v) ass in
+        if List.length variables <> List.length evaluated_expressions then
+            failwith "Number of variables does not match number of expressions";
+        List.iter2 set_varTab variables evaluated_expressions
+    ); -1
+  
   |Fin -> -2
   |Rem _ -> -1
   |Nl -> Format.print_newline () ;-1

@@ -31,6 +31,8 @@ affectation_list : l=separated_nonempty_list(COMMA, assignment) { l }
 
 assignment : v=VAR EQUAL e=expression { (v, e) }
 
+
+
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
 
 expr_i : 
