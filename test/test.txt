@@ -2,7 +2,7 @@
 10 IMPRIME "Bonjour Paris"
 15 NL
 17 ENTREE A,Z,B
-19 IMPRIME "La somme de A,Z,B vaut ", A+Z+B
+18 IMPRIME "La somme de A,Z,B vaut ", A+Z+B
 19 NL
 20 I = 0
 30 SI I > 10 ALORS VAVERS 40
