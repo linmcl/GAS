@@ -23,19 +23,22 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |SI e1=expression r=relop e2=expression ALORS i=instr {Si(e1,r,e2,i)}
 |VAVERS e=expression {Vavers(e)}
 |ENTREE l=separated_nonempty_list(COMMA,VAR) {Entree(l)}
-| ass=assignment_list { Affectation(ass) }
+| ass=single_assignment { Affectation([ass]) }
+| ass=multiple_assignment { Affectation(ass) }
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
 
 
+single_assignment : v=VAR EQUAL e=expression { (v, e) }
 
+multiple_assignment : vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine vars exprs }
 //Extension 2
-assignment_list : l=list(assignment) { l }
+// assignment_list : l=list(assignment) { l }
 
-assignment : 
-| v=VAR EQUAL e=expression { (v, e) }
-| vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine vars exprs }
+// assignment : 
+// | v=VAR EQUAL e=expression { (v, e) }
+// | vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine vars exprs }
 
 
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
