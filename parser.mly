@@ -1,5 +1,6 @@
 %{
     open Ast
+
 %}
 
 %token LT EQUAL GT LTEQUAL GTEQUAL NOT
@@ -22,15 +23,19 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |SI e1=expression r=relop e2=expression ALORS i=instr {Si(e1,r,e2,i)}
 |VAVERS e=expression {Vavers(e)}
 |ENTREE l=separated_nonempty_list(COMMA,VAR) {Entree(l)}
-|ass=affectation_list {Affectation(ass)}
+| ass=assignment_list { Affectation(ass) }
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
 
-affectation_list : l=separated_nonempty_list(COMMA, assignment) { l }
 
-assignment : v=VAR EQUAL e=expression { (v, e) }
 
+//Extension 2
+assignment_list : l=list(assignment) { l }
+
+assignment : 
+| v=VAR EQUAL e=expression { (v, e) }
+| vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine vars exprs }
 
 
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
@@ -50,14 +55,14 @@ term_i :
 |MINUS t=term {(Moins,t)}
 
 term : 
-f=facteur l=list(sep_term){Term((None,f)::l)}
+|f=facteur l=list(sep_term){Term((None,f)::l)}
 
 sep_term:
-TIME x=facteur {(Time,x)}
-|SLASH x=facteur{(Divide,x)}
+| TIME x=facteur {(Time,x)}
+| SLASH x=facteur{(Divide,x)}
 
 facteur :
-x=VAR {Var(x) }
+| x=VAR {Var(x) }
 | n=NOMBRE {Nombre(n)}
 | LPAREN e=expression RPAREN {Fexpression(e)}
 

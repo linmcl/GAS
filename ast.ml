@@ -159,7 +159,7 @@ and execute_instr inst  =
         let evaluated_expressions = List.map (fun (_, e) -> eval_expression e) ass in
         let variables = List.map (fun (v, _) -> v) ass in
         if List.length variables <> List.length evaluated_expressions then
-            failwith "Number of variables does not match number of expressions";
+            failwith "Le nombre de variables n'est pas bon";
         List.iter2 set_varTab variables evaluated_expressions
     ); -1
   
