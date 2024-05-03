@@ -1,9 +1,0 @@
-1 IMPRIME "a "
-2 IMPRIME "a "
-3 IMPRIME "a "
-
-1 IMPRIME "b"
-2 IMPRIME "b"
-3 IMPRIME "b"
-10 NL 
-
