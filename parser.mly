@@ -33,7 +33,7 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 single_assignment : v=VAR EQUAL e=expression { (v, e) }
 
 multiple_assignment : vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine vars exprs }
-//Extension 2
+// Extension 2
 // assignment_list : l=list(assignment) { l }
 
 // assignment : 
