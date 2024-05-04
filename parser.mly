@@ -29,9 +29,6 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
 
-
-
-// | ass=multiple_assignment { Affectation(ass) }
 // Extension 1
 // plusieurs assignation sur une même ligne
 assignment : var=VAR EQUAL expr=expression { (var,expr) }
@@ -39,9 +36,7 @@ assignment_list : l=separated_nonempty_list(COMMA, assignment){ l }
 
 // Extension 2
 // VAR,VAR,...=EXPR,EXPR,...
-multiple_assignment :v_separ=VAR COMMA vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine ([v_separ]@vars) exprs }
-
-
+multiple_assignment :v_separ=VAR COMMA vars=separated_nonempty_list(COMMA, VAR) EQUAL exprs=separated_nonempty_list(COMMA, expression) { List.combine (v_separ::vars) exprs }
 
 expr_list : l=separated_nonempty_list(COMMA,expr_i) {l}
 
