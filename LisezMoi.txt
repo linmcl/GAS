@@ -1,0 +1,18 @@
+Lin Michel 22102752
+Bourguiba Adem 
+
+Répartition des taches : 
+
+Choix des TOKENS : Michel / Adem 
+
+Lexer : Michel 
+
+Ast : 
+    Fonction d'evaluation + affichage : Michel 
+    Fonction d'affectation de variable :  Adem 
+
+Parser : Michel / Adem 
+
+Extension :
+    Affectation multiple "X,Y=1,2" : Adem
+    Affectation multiple "X=1 ,Y=2" : Adem   
