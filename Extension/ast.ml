@@ -5,6 +5,7 @@ exception EmptyAffectation
 
 (*tableau contenant les affectations des 26 variables (A-Z)*)
 let varTab : int option array = Array.make 26 None 
+let stackSR   = Stack.create ()
 
 (*renvoi l'index du caractere dans le tableau varTab *)  
 let get_index_of_var v = (int_of_char v)-(int_of_char 'A')
@@ -31,6 +32,8 @@ and instr =
   | Fin
   | Rem of string 
   | Nl
+  | Sousroutine of expression 
+  | Retourne 
 
 and expr_i = 
   |St of string
@@ -138,17 +141,17 @@ let rec execute_programme prg=
 and execute_list_of_line act_lst tot_lst = 
   match act_lst with 
   |[] -> ()
-  |Ligne(_,inst)::r_lst ->
-    let next_line = (execute_instr inst) in 
+  |Ligne(act_line ,inst)::r_lst ->
+    let next_line = (execute_instr inst act_line tot_lst) in 
     if next_line = -1  then  execute_list_of_line r_lst tot_lst 
     else if next_line = -2 then ()
     else execute_list_of_line (get_line_list_from_num tot_lst next_line) tot_lst
 
-and execute_instr inst  =
+and execute_instr inst actline tot_lst=
   match inst with 
   |Imprime lst -> Printf.printf "%s%!" (eval_expr_list_to_string lst);-1
   |Si (e1,r,e2,i) -> 
-    if eval_expression_relop (eval_expression e1) r (eval_expression e2) then execute_instr i else -1  
+    if eval_expression_relop (eval_expression e1) r (eval_expression e2) then (execute_instr i actline tot_lst) else -1  
   |Vavers e -> eval_expression e 
   |Entree vlist -> get_entree vlist
   |Affectation ass ->
@@ -166,6 +169,17 @@ and execute_instr inst  =
   |Fin -> -2
   |Rem _ -> -1
   |Nl -> Format.print_newline () ;-1
+  |Sousroutine e ->(Stack.push actline stackSR); (eval_expression e)
+  |Retourne -> 
+    if (Stack.is_empty stackSR) then -1 
+    else let sr_line = (Stack.pop stackSR) in 
+    let prog = (get_line_list_from_num tot_lst sr_line) in 
+    match prog with
+    |[] -> -2
+    |_::b -> 
+      match b with
+      |Ligne(numline,_)::_ -> numline
+      |[] -> -2  
 
 and eval_expr_list_to_string lst = 
   match lst with 

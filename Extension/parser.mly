@@ -3,7 +3,7 @@
 %}
 
 %token LT EQUAL GT LTEQUAL GTEQUAL NOT
-%token IMPRIME SI ALORS VAVERS ENTREE FIN REM NL
+%token IMPRIME SI ALORS VAVERS ENTREE FIN REM NL SOUSROUTINE RETOURNE 
 %token PLUS MINUS TIME SLASH LPAREN RPAREN COMMA
 %token EOF CR
 %token <char> VAR
@@ -28,6 +28,8 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
+|SOUSROUTINE e=expression {Sousroutine e }
+|RETOURNE {Retourne}
 
 // Extension 1
 // plusieurs assignation sur une même ligne
