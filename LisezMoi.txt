@@ -16,3 +16,4 @@ Parser : Michel / Adem
 Extension :
     Affectation multiple "X,Y=1,2" : Adem
     Affectation multiple "X=1 ,Y=2" : Adem   
+    SOUSROUTINE + RETOURNE : Michel 
