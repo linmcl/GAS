@@ -1,0 +1,9 @@
+1 REM "Ce programme fais A fois cent "
+40 A = 100
+50 X,Y,Z =0,0,0
+51 X = X+A,Y =Y+1 
+55 SI Y = 10 ALORS Y = 0,Z=Z+1    
+60 SI Z < 10 ALORS SOUSROUTINE 51 
+64 RETOURNE 
+65 IMPRIME X 
+66 NL 
