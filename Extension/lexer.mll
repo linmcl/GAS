@@ -30,6 +30,8 @@ rule main = parse
 | "FIN"         {FIN}
 | "REM"         {REM}
 | "NL"          {NL}
+| "SOUSROUTINE" {SOUSROUTINE}
+| "RETOURNE"    {RETOURNE}
 | eof           {EOF}
 | "\n"          {CR}
 | "\r"          {CR}

@@ -18,6 +18,9 @@ let get_value_of_var v =
   (*modifie la valeur de la variable c avec la valeur v *)
 let set_varTab c v = Array.set varTab (get_index_of_var c) (Some(v)) 
 
+(*pile pour les sous-routines*)
+let subroutine_stack = Stack.create ()
+
 (*ast*)
 type programme = Programme of (ligne)list 
 and ligne = Ligne of int * instr 
@@ -28,9 +31,12 @@ and instr =
   | Vavers of expression
   | Entree of var_list
   | Affectation of (char * expression) list
+  | Sousroutine of expression
+  | Retourne
   | Fin
   | Rem of string 
   | Nl
+  | Vide
 
 and expr_i = 
   |St of string
@@ -130,6 +136,33 @@ and eval_facteur = function
   |Fexpression e -> eval_expression e 
 
 
+let get_current_line act_lst =
+  match act_lst with
+  | Ligne(num, _)::_ -> num
+  | [] -> failwith "Erreur : Pas de ligne actuelle"
+
+let set_current_line line tot_lst =
+  get_line_list_from_num tot_lst line
+
+let rec get_next_non_empty_line line tot_lst =
+  match get_line_list_from_num tot_lst (line + 1) with
+  | Ligne(_, Vide)::_ -> get_next_non_empty_line (line + 1) tot_lst
+  | lst -> lst
+
+let jump_to_line line =
+  let current_line = get_current_line () in
+  Stack.push current_line subroutine_stack;
+  set_current_line line
+
+let return_to_line_after_last_sousroutine () =
+  if Stack.is_empty subroutine_stack then
+    failwith "Erreur : RETOURNE sans SOUSROUTINE correspondante"
+  else
+    let last_subroutine_line = Stack.pop subroutine_stack in
+    let next_line = get_next_non_empty_line last_subroutine_line in
+    set_current_line next_line
+
+
 (*execute le programme *)
 let rec execute_programme prg=
   let Programme(lst) = order_programme_by_num_line prg in 
@@ -162,7 +195,13 @@ and execute_instr inst  =
             failwith "Le nombre de variables n'est pas bon";
         List.iter2 set_varTab variables evaluated_expressions
     ); -1
-  
+  |Sousroutine e -> 
+      let line = eval_expression e in
+      jump_to_line line;  (* Vous devez implémenter cette fonction *)
+      -1
+  |Retourne -> 
+      return_to_line_after_last_sousroutine ();  (* Vous devez implémenter cette fonction *)
+      -1
   |Fin -> -2
   |Rem _ -> -1
   |Nl -> Format.print_newline () ;-1

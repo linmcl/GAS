@@ -6,6 +6,7 @@
 %token IMPRIME SI ALORS VAVERS ENTREE FIN REM NL
 %token PLUS MINUS TIME SLASH LPAREN RPAREN COMMA
 %token EOF CR
+%token SOUSROUTINE RETOURNE
 %token <char> VAR
 %token <string> STRING
 %token <int> NOMBRE
@@ -28,6 +29,8 @@ instr : IMPRIME l=expr_list {Imprime(l)}
 |FIN {Fin}
 |REM s=STRING {Rem(s)}
 |NL {Nl}
+|SOUSROUTINE e=expression { Sousroutine(e) }
+|RETOURNE { Retourne }
 
 // Extension 1
 // plusieurs assignation sur une même ligne
