@@ -17,3 +17,10 @@ Extension :
     Affectation multiple "X,Y=1,2" : Adem
     Affectation multiple "X=1 ,Y=2" : Adem   
     SOUSROUTINE + RETOURNE : Michel 
+
+
+Pour tester le code : 
+-aller dans un dossier (Extension ou Noextension)
+-compiler avec dune build
+-exécuter avec _build/default/main.exe test/<fic>  ou  make fic=<fic\>
+les fichiers de testes sont dans le dossier 'test' 
